@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Student Login | NextGen Junior College{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    <div class="card shadow-sm">
+      <div class="card-header bg-success text-white fw-semibold">
+        Student Login
+      </div>
+      <div class="card-body">
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {% if form.non_field_errors %}
+            <div class="alert alert-danger">
+              {{ form.non_field_errors }}
+            </div>
+          {% endif %}
+          <div class="mb-3">
+            <label class="form-label">Roll Number</label>
+            <input
+              type="text"
+              name="username"
+              class="form-control"
+              required
+              placeholder="Enter your Roll Number"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Password (DOB in DDMMYYYY)</label>
+            <input
+              type="password"
+              name="password"
+              class="form-control"
+              required
+              placeholder="e.g. 05062008"
+            />
+          </div>
+          <button type="submit" class="btn btn-success w-100">Login</button>
+        </form>
+        <hr />
+        <p class="mb-1 text-muted small">
+          Forgot password?
+          <a href="{% url 'student_password_reset' %}">Reset it here</a>.
+        </p>
+        <p class="mb-0 text-muted small">
+          Not registered yet?
+          <a href="{% url 'student_register' %}">Register first</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

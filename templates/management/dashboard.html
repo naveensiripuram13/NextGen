@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}College Management Dashboard | NextGen Junior College{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="fw-bold">College Management Dashboard</h2>
+  <a href="/admin/" class="btn btn-outline-dark btn-sm">Go to Django Admin</a>
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-md-3">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <h6 class="text-muted text-uppercase small mb-1">Total Students</h6>
+        <div class="display-6 fw-bold">{{ total_students }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <h6 class="text-muted text-uppercase small mb-1">First Year</h6>
+        <div class="display-6 fw-bold">{{ first_year }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <h6 class="text-muted text-uppercase small mb-1">Second Year</h6>
+        <div class="display-6 fw-bold">{{ second_year }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <h6 class="text-muted text-uppercase small mb-1">Hostel / Day Scholar</h6>
+        <div class="d-flex justify-content-between">
+          <span>Hostel</span>
+          <span class="fw-semibold">{{ hostel }}</span>
+        </div>
+        <div class="d-flex justify-content-between">
+          <span>Day Scholar</span>
+          <span class="fw-semibold">{{ day_scholar }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-md-6">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-success text-white fw-semibold">
+        Fee Overview
+      </div>
+      <div class="card-body">
+        <p><strong>Total Fee:</strong> ₹ {{ total_fee }}</p>
+        <p><strong>Total Collected:</strong> ₹ {{ total_paid }}</p>
+        <p><strong>Total Pending:</strong> ₹ {{ total_remaining }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-primary text-white fw-semibold">
+        Quick Links
+      </div>
+      <div class="card-body">
+        <ul class="list-unstyled mb-0">
+          <li class="mb-2">
+            <a href="{% url 'management_student_list' %}">View all students</a>
+          </li>
+          <li class="mb-2">
+            <a href="/admin/college/student/add/">Add new student (admin)</a>
+          </li>
+          <li class="mb-2">
+            <a href="/admin/college/mark/add/">Enter student marks (admin)</a>
+          </li>
+          <li class="mb-2">
+            <a href="/admin/college/feestructure/">Manage fee structures (admin)</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

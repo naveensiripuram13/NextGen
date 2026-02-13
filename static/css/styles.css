@@ -1,0 +1,34 @@
+body {
+  background: radial-gradient(circle at top left, #e3f2fd, #ffffff);
+  min-height: 100vh;
+}
+
+.navbar {
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.08);
+}
+
+.card {
+  border-radius: 0.75rem;
+}
+
+.scrolling-banner {
+  overflow: hidden;
+  position: relative;
+  border-radius: 999px;
+}
+
+.scrolling-text {
+  white-space: nowrap;
+  display: inline-block;
+  animation: scroll-left 15s linear infinite;
+}
+
+@keyframes scroll-left {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+

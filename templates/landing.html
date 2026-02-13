@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}NextGen Junior College | Home{% endblock %}
+
+{% block content %}
+<div class="row align-items-center">
+  <div class="col-md-7">
+    <div class="mb-4">
+      <div class="scrolling-banner bg-primary text-white py-3 rounded-3 mb-3 shadow-sm">
+        <div class="scrolling-text fw-bold">
+          NEXTGEN JUNIOR COLLEGE &mdash; SHAPING FUTURE ACHIEVERS
+        </div>
+      </div>
+      <h1 class="fw-bold mb-2">Welcome to NextGen Junior College</h1>
+      <h5 class="text-muted fw-normal">
+        Intermediate campus for MPC, CEC, BiPC, MEC students.
+      </h5>
+    </div>
+    <div class="d-flex flex-wrap gap-3">
+      <a href="{% url 'management_dashboard' %}" class="btn btn-outline-light btn-lg bg-primary shadow-sm">
+        College Management
+      </a>
+      <a href="{% url 'student_login' %}" class="btn btn-success btn-lg">
+        Student Login
+      </a>
+      <a href="{% url 'student_register' %}" class="btn btn-outline-secondary btn-lg">
+        New Student? Register
+      </a>
+    </div>
+  </div>
+  <div class="col-md-5 mt-4 mt-md-0">
+    <div class="card shadow-sm">
+      <div class="card-header bg-primary text-white fw-semibold">
+        Highlights
+      </div>
+      <div class="card-body">
+        <ul class="list-unstyled mb-0">
+          <li class="mb-2">✔ Student personal & academic details</li>
+          <li class="mb-2">✔ Fee structure, hostel / day scholar tracking</li>
+          <li class="mb-2">✔ Remaining fee calculation</li>
+          <li class="mb-2">✔ Subject-wise marks and results</li>
+          <li class="mb-2">✔ First & second year performance overview</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard | NextGen Junior College{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="fw-bold">Welcome, {{ student.full_name }}</h2>
+  <a href="{% url 'student_logout' %}" class="btn btn-outline-danger btn-sm">Logout</a>
+</div>
+
+<div class="row g-4">
+  <div class="col-md-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-primary text-white fw-semibold">
+        Profile
+      </div>
+      <div class="card-body small">
+        <p><strong>Roll No:</strong> {{ student.roll_number }}</p>
+        <p><strong>Admin No:</strong> {{ student.admin_number }}</p>
+        <p><strong>Course:</strong> {{ student.get_course_display }}</p>
+        <p><strong>Year:</strong> {{ student.get_year_display }}</p>
+        <p><strong>Hostel / Day Scholar:</strong> {{ student.get_hostel_status_display }}</p>
+        <p><strong>Mobile:</strong> {{ student.mobile_number }}</p>
+        <p><strong>Date of Birth:</strong> {{ student.date_of_birth }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-success text-white fw-semibold">
+        Fee Summary
+      </div>
+      <div class="card-body">
+        <p><strong>Total Fee:</strong> ₹ {{ student.fee_total }}</p>
+        <p><strong>Paid:</strong> ₹ {{ student.fee_paid }}</p>
+        <p><strong>Remaining:</strong> ₹ {{ student.fee_remaining }}</p>
+        {% if student.fee_remaining > 0 %}
+          <div class="alert alert-warning py-1 mt-2 small mb-0">
+            Please contact college office to clear your due fees.
+          </div>
+        {% else %}
+          <div class="alert alert-success py-1 mt-2 small mb-0">
+            All fees are cleared. Thank you!
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-info text-white fw-semibold">
+        Result Snapshot
+      </div>
+      <div class="card-body small">
+        {% if marks %}
+          <p class="mb-1"><strong>Exams recorded:</strong> {{ marks|length }}</p>
+          <p class="mb-0 text-muted">See detailed marks below.</p>
+        {% else %}
+          <p class="mb-0 text-muted">
+            Marks are not yet entered. Please check again later.
+          </p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% if year_summaries %}
+<div class="card shadow-sm mt-4">
+  <div class="card-header bg-secondary text-white fw-semibold">
+    Year-wise Result Summary
+  </div>
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-striped table-hover mb-0 small align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>Year</th>
+            <th>Total Marks</th>
+            <th>Max Marks</th>
+            <th>Percentage</th>
+            <th>Grade</th>
+            <th>Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for summary in year_summaries %}
+            <tr>
+              <td>{{ summary.year_label }}</td>
+              <td>{{ summary.total_obtained }}</td>
+              <td>{{ summary.total_max }}</td>
+              <td>{{ summary.percent }}%</td>
+              <td>{{ summary.grade }}</td>
+              <td>
+                {% if summary.result == "Pass" %}
+                  <span class="badge bg-success">Pass</span>
+                {% else %}
+                  <span class="badge bg-danger">Fail</span>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<div class="card shadow-sm mt-4">
+  <div class="card-header bg-dark text-white fw-semibold">
+    Subject-wise Marks
+  </div>
+  <div class="card-body p-0">
+    {% if marks %}
+      <div class="table-responsive">
+        <table class="table table-striped table-hover mb-0 small align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>Exam Year</th>
+              <th>Exam</th>
+              <th>Subject</th>
+              <th>Marks</th>
+              <th>Max Marks</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for mark in marks %}
+              <tr>
+                <td>{{ mark.exam.get_year_display }}</td>
+                <td>{{ mark.exam.name }}</td>
+                <td>{{ mark.subject.name }}</td>
+                <td>{{ mark.marks_obtained }}</td>
+                <td>{{ mark.max_marks }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="p-3 mb-0 text-muted small">
+        No marks available yet. Once college management enters your marks, they
+        will be visible here, including both first year and second year exams.
+      </p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+

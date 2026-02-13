@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}Student Detail | College Management | NextGen Junior College{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="fw-bold">Student Detail</h2>
+  <a href="{% url 'management_student_list' %}" class="btn btn-outline-secondary btn-sm">
+    Back to All Students
+  </a>
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-md-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-primary text-white fw-semibold">
+        Profile
+      </div>
+      <div class="card-body small">
+        <p><strong>Name:</strong> {{ student.full_name }}</p>
+        <p><strong>Roll No:</strong> {{ student.roll_number }}</p>
+        <p><strong>Admin No:</strong> {{ student.admin_number }}</p>
+        <p><strong>Course:</strong> {{ student.get_course_display }}</p>
+        <p><strong>Year:</strong> {{ student.get_year_display }}</p>
+        <p><strong>Hostel / Day Scholar:</strong> {{ student.get_hostel_status_display }}</p>
+        <p><strong>Mobile:</strong> {{ student.mobile_number }}</p>
+        <p><strong>Date of Birth:</strong> {{ student.date_of_birth }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-success text-white fw-semibold">
+        Fee Summary
+      </div>
+      <div class="card-body small">
+        <p><strong>Total Fee:</strong> ₹ {{ student.fee_total }}</p>
+        <p><strong>Paid:</strong> ₹ {{ student.fee_paid }}</p>
+        <p><strong>Remaining:</strong> ₹ {{ student.fee_remaining }}</p>
+        <a href="/admin/college/student/{{ student.pk }}/change/" class="btn btn-sm btn-outline-dark mt-2">
+          Edit in Admin
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-info text-white fw-semibold">
+        Actions
+      </div>
+      <div class="card-body small">
+        <p class="mb-2">
+          Use the Django admin to modify student details, update fees, or delete/deactivate.
+        </p>
+        <a href="/admin/college/mark/add/?student={{ student.pk }}" class="btn btn-sm btn-outline-primary mb-2">
+          Add Marks in Admin
+        </a>
+        <br />
+        <a href="/admin/college/mark/?student__id__exact={{ student.pk }}" class="btn btn-sm btn-outline-secondary">
+          View Marks in Admin
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-header bg-dark text-white fw-semibold">
+    Subject-wise Marks
+  </div>
+  <div class="card-body p-0">
+    {% if marks %}
+      <div class="table-responsive">
+        <table class="table table-striped table-hover mb-0 small align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>Exam Year</th>
+              <th>Exam</th>
+              <th>Subject</th>
+              <th>Marks</th>
+              <th>Max Marks</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for mark in marks %}
+              <tr>
+                <td>{{ mark.exam.get_year_display }}</td>
+                <td>{{ mark.exam.name }}</td>
+                <td>{{ mark.subject.name }}</td>
+                <td>{{ mark.marks_obtained }}</td>
+                <td>{{ mark.max_marks }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="p-3 mb-0 text-muted small">
+        No marks available yet for this student.
+      </p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+
